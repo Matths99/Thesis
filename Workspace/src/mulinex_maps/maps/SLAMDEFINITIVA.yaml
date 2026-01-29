@@ -1,0 +1,7 @@
+
+image: SLAMDEFINITIVA.pgm
+resolution: 0.05
+origin: [-10, -10, 0.0]  # ← Valori di esempio, sostituiscili con quelli reali 
+occupied_thresh: 0.5
+free_thresh: 0.2
+negate: 0

@@ -1,0 +1,828 @@
+<sdf version="1.6">
+  <world name="empty">
+     <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin
+    filename="libignition-gazebo-physics-system.so"
+    name="ignition::gazebo::systems::Physics">
+    </plugin>
+    <plugin
+        filename="libignition-gazebo-user-commands-system.so"
+        name="ignition::gazebo::systems::UserCommands">
+    </plugin>
+        <plugin
+      filename="libignition-gazebo-sensors-system.so"
+      name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin
+        filename="libignition-gazebo-scene-broadcaster-system.so"
+        name="ignition::gazebo::systems::SceneBroadcaster">
+    </plugin>
+    <plugin filename="libignition-gazebo-contact-system.so" name="ignition::gazebo::systems::Contact">
+    </plugin>
+    <plugin name='rgl::RGLServerPluginManager' filename='RGLServerPluginManager'>
+        <do_ignore_entities_in_lidar_link>true</do_ignore_entities_in_lidar_link>
+    </plugin>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.6 1 0.6 1</ambient>
+            <diffuse>0.6 1 0.6 1</diffuse>
+            <specular>0.8 0.8 0.8 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <!-- <model name="muro_nord">
+      <static>true</static>
+      <pose>0 10 1.25 0 -0 0</pose>
+      <link name="link">
+        <visual name="visual_muro_nord">
+          <geometry>
+            <box>
+              <size>20 0.2 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.6 1 0.6 1</ambient>
+            <diffuse>0.6 1 0.6 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_muro_nord">
+          <geometry>
+            <box>
+              <size>20 0.2 2.5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode />
+            </friction>
+            <bounce />
+            <contact />
+          </surface>
+        </collision>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model> -->
+    <model name="muro_nord">
+      <static>true</static>
+      <pose>0 10 1.25 0 0 0</pose>
+
+      <link name="link">
+        <!-- ================= VISUAL ================= -->
+        <visual name="visual_muro_nord">
+          <geometry>
+            <box>
+              <size>20 0.2 2.5</size>
+            </box>
+          </geometry>
+
+          <material>
+            <!-- Colori neutri (la texture fa tutto) -->
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+
+            <!-- ===== PBR TEXTURE ===== -->
+            <pbr>
+              <metal>
+                <albedo_map>
+                  file:///home/matths/Desktop/PROGETTOFINALE/WSAMCLTEST/src/mulinex_ignition/models/Warehouse/meshes/Rough_Square_Concrete_Block.jpg
+                </albedo_map>
+
+                <!-- Parametri opzionali ma utili -->
+                <roughness>0.9</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+
+        <!-- ================= COLLISION ================= -->
+        <collision name="collision_muro_nord">
+          <geometry>
+            <box>
+              <size>20 0.2 2.5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode />
+            </friction>
+            <bounce />
+            <contact />
+          </surface>
+        </collision>
+
+        <!-- ================= INERTIAL ================= -->
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+
+        <enable_wind>false</enable_wind>
+      </link>
+
+      <self_collide>false</self_collide>
+    </model>
+
+    <model name="muro_sud">
+      <static>true</static>
+      <pose>0 -10 1.25 0 -0 0</pose>
+      <link name="link">
+        <visual name="visual_muro_sud">
+          <geometry>
+            <box>
+              <size>20 0.2 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <!-- Colori neutri (la texture fa tutto) -->
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+
+            <!-- ===== PBR TEXTURE ===== -->
+            <pbr>
+              <metal>
+                <albedo_map>
+                  file:///home/matths/Desktop/PROGETTOFINALE/WSAMCLTEST/src/mulinex_ignition/models/Warehouse/meshes/Terrazzo005_1K_Color.jpg
+                </albedo_map>
+
+                <!-- Parametri opzionali ma utili -->
+                <roughness>0.9</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_muro_sud">
+          <geometry>
+            <box>
+              <size>20 0.2 2.5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode />
+            </friction>
+            <bounce />
+            <contact />
+          </surface>
+        </collision>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name="muro_est">
+      <static>true</static>
+      <pose>10 0 1.25 0 -0 0</pose>
+      <link name="link">
+        <visual name="visual_muro_est">
+          <geometry>
+            <box>
+              <size>0.2 20 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <!-- Colori neutri (la texture fa tutto) -->
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+
+            <!-- ===== PBR TEXTURE ===== -->
+            <pbr>
+              <metal>
+                <albedo_map>
+                  /home/matths/Desktop/PROGETTOFINALE/WSAMCLTEST/src/mulinex_ignition/models/wall_debris/materials/textures/wall_color.jpg
+                </albedo_map>
+
+                <!-- Parametri opzionali ma utili -->
+                <roughness>0.9</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_muro_est">
+          <geometry>
+            <box>
+              <size>0.2 20 2.5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode />
+            </friction>
+            <bounce />
+            <contact />
+          </surface>
+        </collision>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name="muro_ovest">
+      <static>true</static>
+      <pose>-10 0 1.25 0 -0 0</pose>
+      <link name="link">
+        <visual name="visual_muro_ovest">
+          <geometry>
+            <box>
+              <size>0.2 20 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.7 0.7 0.7 1</ambient>
+            <diffuse>0.7 0.7 0.7 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_muro_ovest">
+          <geometry>
+            <box>
+              <size>0.2 20 2.5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode />
+            </friction>
+            <bounce />
+            <contact />
+          </surface>
+        </collision>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name="muro_cucina_left">
+      <static>true</static>
+      <pose>0.5 5 1.25 0 -0 0</pose>
+      <link name="link">
+        <visual name="visual_cucina_left">
+          <geometry>
+            <box>
+              <size>5 0.2 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.6 0.8 1 1</ambient>
+            <diffuse>0.6 0.8 1 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_cucina_left">
+          <geometry>
+            <box>
+              <size>5 0.2 2.5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode />
+            </friction>
+            <bounce />
+            <contact />
+          </surface>
+        </collision>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name="muro_cucina_right">
+      <static>true</static>
+      <pose>6.5 5 1.25 0 -0 0</pose>
+      <link name="link">
+        <visual name="visual_cucina_right">
+          <geometry>
+            <box>
+              <size>5 0.2 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.6 0.8 1 1</ambient>
+            <diffuse>0.6 0.8 1 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_cucina_right">
+          <geometry>
+            <box>
+              <size>5 0.2 2.5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode />
+            </friction>
+            <bounce />
+            <contact />
+          </surface>
+        </collision>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name="muro_divisorio_sud_left">
+      <static>true</static>
+      <pose>-6 -3 1.25 0 -0 0</pose>
+      <link name="link">
+        <visual name="visual_sud_left">
+          <geometry>
+            <box>
+              <size>8.2 0.2 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.6 1 0.6 1</ambient>
+            <diffuse>0.6 1 0.6 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_sud_left">
+          <geometry>
+            <box>
+              <size>8.2 0.2 2.5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode />
+            </friction>
+            <bounce />
+            <contact />
+          </surface>
+        </collision>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name="muro_divisorio_sud_right">
+      <static>true</static>
+      <pose>5 -3 1.25 0 -0 0</pose>
+      <link name="link">
+        <visual name="visual_sud_right">
+          <geometry>
+            <box>
+              <size>10 0.2 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.6 1 0.6 1</ambient>
+            <diffuse>0.6 1 0.6 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_sud_right">
+          <geometry>
+            <box>
+              <size>10 0.2 2.5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode />
+            </friction>
+            <bounce />
+            <contact />
+          </surface>
+        </collision>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name="muro_camera_top">
+      <static>true</static>
+      <pose>3 -4.5 1.25 0 -0 0</pose>
+      <link name="link">
+        <visual name="visual_camera_top">
+          <geometry>
+            <box>
+              <size>0.2 3 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 0.6 1</ambient>
+            <diffuse>1 1 0.6 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_camera_top">
+          <geometry>
+            <box>
+              <size>0.2 3 2.5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode />
+            </friction>
+            <bounce />
+            <contact />
+          </surface>
+        </collision>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name="muro_camera_bottom">
+      <static>true</static>
+      <pose>3 -9.5 1.25 0 -0 0</pose>
+      <link name="link">
+        <visual name="visual_camera_bottom">
+          <geometry>
+            <box>
+              <size>0.2 3 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 0.6 1</ambient>
+            <diffuse>1 1 0.6 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_camera_bottom">
+          <geometry>
+            <box>
+              <size>0.2 3 2.5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode />
+            </friction>
+            <bounce />
+            <contact />
+          </surface>
+        </collision>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <include>
+      <uri>../models/Dining_Chair</uri>
+      <name>DiningChair</name>
+      <pose>7.693 2.24021 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Dining_Chair</uri>
+      <name>DiningChair_1</name>
+      <pose>7.693 2.24021 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Dining_Chair</uri>
+      <name>DiningChair_2</name>
+      <pose>6.57302 2.23369 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Refrigerator</uri>
+      <name>Fridge_1</name>
+      <pose>7.91277 5.61883 0 0 -0 1.53001</pose>
+    </include>
+    <include>
+      <uri>../models/Vanity</uri>
+      <name>Vanity</name>
+      <pose>5.02539 6.16828 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Office_Desk</uri>
+      <name>Desk</name>
+      <pose>6.93633 0.557066 0 -0.049169 0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Armchair</uri>
+      <name>Armchair</name>
+      <pose>-3.42639 2.34749 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Piano</uri>
+      <name>Piano</name>
+      <pose>-6.33742 6.3487 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Dining_Table</uri>
+      <name>DiningTable</name>
+      <pose>-6.02791 -0.184113 0 0 -0 1.57611</pose>
+    </include>
+    <include>
+      <uri>../models/Dining_Chair</uri>
+      <name>DiningChair_2_1</name>
+      <pose>-5.74921 0.556795 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Dining_Chair</uri>
+      <name>DiningChair_2_2</name>
+      <pose>-6.56547 0.486281 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Dining_Chair</uri>
+      <name>DiningChair_2_3</name>
+      <pose>-5.34574 -1.49295 0 0 0 -3.13197</pose>
+    </include>
+    <include>
+      <uri>../models/Dining_Chair</uri>
+      <name>DiningChair_2_3_1</name>
+      <pose>-6.40088 -1.39373 0 0 0 -3.13197</pose>
+    </include>
+    <include>
+      <uri>../models/Armchair</uri>
+      <name>Armchair_0</name>
+      <pose>-4.22983 2.22415 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Armchair</uri>
+      <name>Armchair_1</name>
+      <pose>-2.62709 2.4293 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Armchair</uri>
+      <name>Armchair_2</name>
+      <pose>-1.46247 1.50094 0 0 0 -1.49554</pose>
+    </include>
+    <include>
+      <uri>../models/Armchair</uri>
+      <name>Armchair_2_1</name>
+      <pose>-1.30226 0.510582 0 0 0 -1.49554</pose>
+    </include>
+    <include>
+      <uri>../models/Armchair</uri>
+      <name>Armchair_2_2</name>
+      <pose>-1.35194 -0.564754 0 0 0 -1.73842</pose>
+    </include>
+    <include>
+      <uri>../models/Armchair</uri>
+      <name>Armchair_2_3</name>
+      <pose>-5.60127 6.662 0 0 0 -1.49554</pose>
+    </include>
+    <include>
+      <uri>../models/Office_Chair</uri>
+      <name>OfficeChair</name>
+      <pose>-6.53212 -7.31836 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Office_Chair</uri>
+      <name>OfficeChair_1</name>
+      <pose>-5.27786 -7.39085 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Office_Chair</uri>
+      <name>OfficeChair_2</name>
+      <pose>-4.09187 -7.47259 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Office_Chair</uri>
+      <name>OfficeChair_3</name>
+      <pose>-5.46876 -4.94381 0 0 -0 3.06157</pose>
+    </include>
+    <include>
+      <uri>../models/Office_Chair</uri>
+      <name>OfficeChair_4</name>
+      <pose>-4.13785 -5.08797 0 0 -0 2.95041</pose>
+    </include>
+    <include>
+      <uri>../models/Office_Chair</uri>
+      <name>OfficeChair_5</name>
+      <pose>-8.50441 -4.96784 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Office_Desk</uri>
+      <name>Desk_0</name>
+      <pose>-5.22809 -5.94328 0 0 0 -1.63575</pose>
+    </include>
+    <include>
+      <uri>../models/aruco_cube_2</uri>
+      <name>aruco_cube_2</name>
+      <pose>8.47494 -8.98887 0 0 -1.5708 0</pose>
+    </include>
+    <include>
+      <uri>../models/aruco_cube_4</uri>
+      <name>aruco_cube_4</name>
+      <pose>0.290189 -8.49393 0 0 -1.5708 0</pose>
+    </include>
+    <include>
+      <uri>../models/aruco_cube_3</uri>
+      <name>aruco_cube_3</name>
+      <pose>7.85072 0.165874 0 0 -1.5708 0</pose>
+    </include>
+    <include>
+      <uri>../models/aruco_cube_1</uri>
+      <name>aruco_cube_1</name>
+      <pose>3.44419 8.66139 0 0 -1.5708 0</pose>
+    </include>
+    <include>
+      <uri>../models/aruco_cube_1</uri>
+      <name>aruco_cube_1_0</name>
+      <pose>-8.72387 2.40109 0 0 -1.5708 0</pose>
+    </include>
+    <include>
+      <uri>../models/aruco_cube_3</uri>
+      <name>aruco_cube_3_0</name>
+      <pose>-7.40121 -3.98697 0 0 -1.5708 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball</name>
+      <pose>7.01337 -0.349612 0.3 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_1</name>
+      <pose>4.26305 6.17873 0.3 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_2</name>
+      <pose>-5.53357 6.83635 0.3 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_3</name>
+      <pose>-5.77629 0.653115 0.3 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_4</name>
+      <pose>-1.79278 4.49461 0.3 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_5</name>
+      <pose>2.58289 -8.87015 0.3 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_6</name>
+      <pose>-4.79609 -5.00673 0.3 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_7</name>
+      <pose>-2.58702 -7.40045 0.3 0 -0 0</pose>
+    </include>
+  </world>
+</sdf>

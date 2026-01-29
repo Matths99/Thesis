@@ -1,0 +1,22 @@
+<sdf version="1.7">
+  <model name="leipoldtia_schultzei">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://leipoldtia_medium/meshes/leipoldtia_medium_lod0.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <!-- collision leggera -->
+      <!-- <collision name="collision">
+        <geometry>
+          <box><size>0.6 0.6 0.4</size></box>
+        </geometry>
+      </collision> -->
+    </link>
+  </model>
+</sdf>
+ 

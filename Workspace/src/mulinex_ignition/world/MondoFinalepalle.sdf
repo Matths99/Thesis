@@ -1,0 +1,308 @@
+<sdf version="1.6">
+  <world name="empty">
+     <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin
+    filename="libignition-gazebo-physics-system.so"
+    name="ignition::gazebo::systems::Physics">
+    </plugin>
+    <plugin
+        filename="libignition-gazebo-user-commands-system.so"
+        name="ignition::gazebo::systems::UserCommands">
+    </plugin>
+        <plugin
+      filename="libignition-gazebo-sensors-system.so"
+      name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin
+        filename="libignition-gazebo-scene-broadcaster-system.so"
+        name="ignition::gazebo::systems::SceneBroadcaster">
+    </plugin>
+    <plugin filename="libignition-gazebo-contact-system.so" name="ignition::gazebo::systems::Contact">
+    </plugin>
+    <!-- <plugin name='rgl::RGLServerPluginManager' filename='RGLServerPluginManager'>
+        <do_ignore_entities_in_lidar_link>true</do_ignore_entities_in_lidar_link>
+    </plugin> -->
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>5 -3 8 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <!-- <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.6 1 0.6 1</ambient>
+            <diffuse>0.6 1 0.6 1</diffuse>
+            <specular>0.8 0.8 0.8 1</specular>
+          </material>
+        </visual> -->
+      </link>
+    </model>
+
+    <include>
+      <uri>../models/WALL1</uri>
+      <name>WALL1</name>
+      <pose>0 15 2.5 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>../models/WALL1</uri>
+      <name>WALL1_1</name>
+      <pose>-15 0 2.5 0 0 1.57</pose>
+    </include>
+
+    <include>
+      <uri>../models/WALL2</uri>
+      <name>WALL2</name>
+      <pose>0 -15 2.5 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>../models/WALL2</uri>
+      <name>WALL2_1</name>
+      <pose>12 0 2.5 0 0 1.57</pose>
+    </include>
+
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1</name>
+      <pose>-6.69147 -6.7895 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_0</name>
+      <pose>8.29114 -7.53869 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_1</name>
+      <pose>7.61253 8.2363 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_2</name>
+      <pose>-6.95722 7.63843 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_3</name>
+      <pose>-3.08926 0.541161 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_4</name>
+      <pose>4.17355 0.260945 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2</name>
+      <pose>0.065926 -2.60281 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_0</name>
+      <pose>0.018829 4.46263 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_1</name>
+      <pose>4.00034 4.96472 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_2</name>
+      <pose>-2.83096 8.23881 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_3</name>
+      <pose>1.11414 9.73515 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_4</name>
+      <pose>9.13897 2.95889 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_5</name>
+      <pose>9.07045 -2.73476 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_5</name>
+      <pose>-2.77109 13.3151 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_6</name>
+      <pose>5.01342 13.7118 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_7</name>
+      <pose>2.33181 -6.13172 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_6</name>
+      <pose>-7.86015 3.16059 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_7</name>
+      <pose>-7.90939 -2.17088 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_8</name>
+      <pose>-3.57545 -4.39829 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_9</name>
+      <pose>-2.69894 -9.27095 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_10</name>
+      <pose>4.33683 -11.992 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_11</name>
+      <pose>-0.327618 -12.2717 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball_big</uri>
+      <name>soccer_ball</name>
+      <pose>2.1289 -5.56496 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball_big</uri>
+      <name>soccer_ball_1</name>
+      <pose>-6.96158 -7.78674 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_0</name>
+      <pose>-8.58533 -3.5276 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_2</name>
+      <pose>4.30808 -12.2777 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_3</name>
+      <pose>9.43025 -2.87116 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_0_1</name>
+      <pose>4.74833 12.5386 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball_big</uri>
+      <name>soccer_ball_4</name>
+      <pose>-8.46288 13.7524 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_5</name>
+      <pose>-0.228911 4.6883 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball_big</uri>
+      <name>soccer_ball_6</name>
+      <pose>-9.3218 2.74658 0.5 0 -0 0</pose>
+    </include> 
+    <!-- <include>
+      <uri>../models/grasspatch</uri>
+      <name>grasspatch</name>
+      <pose>7.41599 -9.90172 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/grasspatch</uri>
+      <name>grasspatch_1</name>
+      <pose>-2.58355 -9.90394 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/grasspatch</uri>
+      <name>grasspatch_2</name>
+      <pose>-12.5855 -9.8948 0 0 -0 0</pose>
+    </include> -->
+
+    <include>
+      <uri>../models/WALL2</uri>
+      <name>ground2</name>
+      <pose>0 -12.25 -0.05 1.57 0 0</pose>
+    </include>
+    <include>
+      <uri>../models/WALL2</uri>
+      <name>ground3</name>
+      <pose>0 -7.25 -0.05 1.57 0 0</pose>
+    </include>
+
+    <include>
+      <uri>../models/grasspatch</uri>
+      <name>grasspatch_3</name>
+      <pose>7.53314 0.103034 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/grasspatch</uri>
+      <name>grasspatch_4</name>
+      <pose>7.54929 10.0811 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/grasspatch</uri>
+      <name>grasspatch_4_1</name>
+      <pose>-2.4192 0.091421 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/grasspatch</uri>
+      <name>grasspatch_4_2</name>
+      <pose>-12.3668 0.039017 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/grasspatch</uri>
+      <name>grasspatch_4_4</name>
+      <pose>-2.32426 9.96973 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/grasspatch</uri>
+      <name>grasspatch_4_3</name>
+      <pose>-12.3008 10.0002 0 0 -0 0</pose>
+    </include>
+  </world> 
+</sdf>
+ 

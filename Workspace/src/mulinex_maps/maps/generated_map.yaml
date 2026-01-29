@@ -1,0 +1,6 @@
+image: generated_map.pgm
+resolution: 0.05
+origin: [-2.9, -2.55, 0.0]  # ← Valori di esempio, sostituiscili con quelli reali
+occupied_thresh: 0.5
+free_thresh: 0.2
+negate: 0

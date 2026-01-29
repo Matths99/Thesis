@@ -1,0 +1,352 @@
+<sdf version="1.6">
+  <world name="empty">
+     <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin
+    filename="libignition-gazebo-physics-system.so"
+    name="ignition::gazebo::systems::Physics">
+    </plugin>
+    <plugin
+        filename="libignition-gazebo-user-commands-system.so"
+        name="ignition::gazebo::systems::UserCommands">
+    </plugin>
+        <plugin
+      filename="libignition-gazebo-sensors-system.so"
+      name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin
+        filename="libignition-gazebo-scene-broadcaster-system.so"
+        name="ignition::gazebo::systems::SceneBroadcaster">
+    </plugin>
+    <plugin filename="libignition-gazebo-contact-system.so" name="ignition::gazebo::systems::Contact">
+    </plugin>
+    <!-- <plugin name='rgl::RGLServerPluginManager' filename='RGLServerPluginManager'>
+        <do_ignore_entities_in_lidar_link>true</do_ignore_entities_in_lidar_link>
+    </plugin> -->
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>5 -3 8 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <!-- <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.6 1 0.6 1</ambient>
+            <diffuse>0.6 1 0.6 1</diffuse>
+            <specular>0.8 0.8 0.8 1</specular>
+          </material>
+        </visual> -->
+      </link>
+    </model>
+
+    <include>
+      <uri>../models/WALL1</uri>
+      <name>WALL1</name>
+      <pose>0 15 2.5 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>../models/WALL1</uri>
+      <name>WALL1_1</name>
+      <pose>-15 0 2.5 0 0 1.57</pose>
+    </include>
+
+    <include>
+      <uri>../models/WALL2</uri>
+      <name>WALL2</name>
+      <pose>0 -15 2.5 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>../models/WALL2</uri>
+      <name>WALL2_1</name>
+      <pose>12 0 2.5 0 0 1.57</pose>
+    </include>
+
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1</name>
+      <pose>-6.69147 -6.7895 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_0</name>
+      <pose>8.29114 -7.53869 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_1</name>
+      <pose>7.61253 8.2363 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_2</name>
+      <pose>-6.95722 7.63843 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_3</name>
+      <pose>-3.08926 0.541161 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_4</name>
+      <pose>4.17355 0.260945 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2</name>
+      <pose>0.065926 -2.60281 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_0</name>
+      <pose>0.018829 4.46263 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_1</name>
+      <pose>4.00034 4.96472 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_2</name>
+      <pose>-2.83096 8.23881 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_3</name>
+      <pose>1.11414 9.73515 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_4</name>
+      <pose>9.13897 2.95889 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_5</name>
+      <pose>9.07045 -2.73476 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_5</name>
+      <pose>-2.77109 13.3151 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_6</name>
+      <pose>5.01342 13.7118 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_1</uri>
+      <name>Tree_1_7</name>
+      <pose>2.33181 -6.13172 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_6</name>
+      <pose>-7.86015 3.16059 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_7</name>
+      <pose>-7.90939 -2.17088 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_8</name>
+      <pose>-3.57545 -4.39829 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_9</name>
+      <pose>-2.69894 -9.27095 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_10</name>
+      <pose>4.33683 -11.992 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/Tree_2</uri>
+      <name>Tree_2_11</name>
+      <pose>-0.327618 -12.2717 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/WALL2</uri>
+      <name>ground2</name>
+      <pose>0 -12.25 -0.05 1.57 0 0</pose>
+    </include>
+    <include>
+      <uri>../models/WALL2</uri>
+      <name>ground3</name>
+      <pose>0 -7.25 -0.05 1.57 0 0</pose>
+    </include>
+
+    <include>
+      <uri>../models/grasspatch</uri>
+      <name>grasspatch_3</name>
+      <pose>7.53314 0.103034 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/grasspatch</uri>
+      <name>grasspatch_4</name>
+      <pose>7.54929 10.0811 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/grasspatch</uri>
+      <name>grasspatch_4_1</name>
+      <pose>-2.4192 0.091421 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/grasspatch</uri>
+      <name>grasspatch_4_2</name>
+      <pose>-12.3668 0.039017 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/grasspatch</uri>
+      <name>grasspatch_4_4</name>
+      <pose>-2.32426 9.96973 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/grasspatch</uri>
+      <name>grasspatch_4_3</name>
+      <pose>-12.3008 10.0002 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_medium</uri>
+      <name>leipoldtia_schultzei</name>
+      <pose>1.61795 -5.35126 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_medium</uri>
+      <name>leipoldtia_schultzei_1</name>
+      <pose>-7.41515 -7.5833 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_medium</uri>
+      <name>leipoldtia_schultzei_2</name>
+      <pose>-9.38785 -3.54871 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_medium</uri>
+      <name>leipoldtia_schultzei_3</name>
+      <pose>-10.0398 2.4909 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_medium</uri>
+      <name>leipoldtia_schultzei_4</name>
+      <pose>-1.02988 4.69089 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_medium</uri>
+      <name>leipoldtia_schultzei_5</name>
+      <pose>4.02944 12.0307 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_medium</uri>
+      <name>leipoldtia_schultzei_6</name>
+      <pose>-7.661 9.3923 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_medium</uri>
+      <name>leipoldtia_schultzei_7</name>
+      <pose>8.69962 -3.19752 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_medium</uri>
+      <name>leipoldtia_schultzei_8</name>
+      <pose>3.23807 -12.3873 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_small</uri>
+      <name>leipoldtia_schultzei_small</name>
+      <pose>1.48008 -5.45316 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_small</uri>
+      <name>leipoldtia_schultzei_small_1</name>
+      <pose>0.467845 -5.66801 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_small</uri>
+      <name>leipoldtia_schultzei_small_2</name>
+      <pose>-8.2676 -8.04315 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_small</uri>
+      <name>leipoldtia_schultzei_small_3</name>
+      <pose>2.21375 -12.7416 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_small</uri>
+      <name>leipoldtia_schultzei_small_4</name>
+      <pose>2.79528 -12.6684 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_small</uri>
+      <name>leipoldtia_schultzei_small_5</name>
+      <pose>3.16705 -12.2586 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_small</uri>
+      <name>leipoldtia_schultzei_small_6</name>
+      <pose>8.31382 -3.37639 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_small</uri>
+      <name>leipoldtia_schultzei_small_7</name>
+      <pose>8.02209 -2.84872 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_small</uri>
+      <name>leipoldtia_schultzei_small_8</name>
+      <pose>-8.92577 7.93901 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_small</uri>
+      <name>leipoldtia_schultzei_small_9</name>
+      <pose>4.11272 12.9133 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_small</uri>
+      <name>leipoldtia_schultzei_small_9_1</name>
+      <pose>3.71877 12.9758 0 1.57 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/leipoldtia_small</uri>
+      <name>leipoldtia_schultzei_small_9_2</name>
+      <pose>4.26296 12.7247 0 1.57 -0 0</pose>
+    </include>
+  </world> 
+</sdf>
+ 

@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <model name="terrazzo_wall">
+    <static>true</static>
+
+    <!-- Pose del modello: lasciala a 0,0,0 qui e posizionalo dal world con <include> -->
+    <pose>0 0 0 0 0 0</pose>
+
+    <link name="link">
+
+      <!-- Collision semplice (box): veloce e stabile -->
+      <!-- <collision name="collision">
+        <geometry>
+          <box>
+            <size>30 0.2 2.5</size>
+          </box>
+        </geometry>
+      </collision> -->
+
+      <!-- Visual: la mesh con UV tiling (creata in Blender) -->
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://WALL1/meshes/WALL1.dae</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://WALL1/materials/textures/similepalla.jpg</albedo_map>
+              <metalness>0.0</metalness>
+              <roughness>0.9</roughness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+
+    </link>
+  </model>
+</sdf>
+ 

@@ -1,0 +1,28 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 340 # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    
+    omni_control:
+      type: omni_vel_controller/OmniVelController
+
+
+joint_state_broadcaster:
+  ros__parameters:
+    joints:
+      - omnicar/LF_WHEEL_JNT
+      - omnicar/LH_WHEEL_JNT
+      - omnicar/RF_WHEEL_JNT
+      - omnicar/RH_WHEEL_JNT
+
+    use_sim_time: True
+
+omni_control:
+  ros__parameters:
+    mecanum_angle: 135.0
+    wheel_rad: 0.03875
+    pub_odom: True  # originario False
+    sim: True
+    use_sim_time: True

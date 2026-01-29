@@ -1,0 +1,10 @@
+OmniMulinex_Joystic:
+  ros__parameters:
+  # Modificato io 
+    bag_folder: /home/matths/joystick_logs
+    sup_vel_x: 1.0
+    sup_vel_y: 1.0
+    sup_omega: 2.0
+    sup_height_rate: 0.3
+    deadzone_joy: 0.1
+    

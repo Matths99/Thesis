@@ -1,0 +1,380 @@
+<sdf version="1.6">
+  <world name="empty">
+     <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin
+    filename="libignition-gazebo-physics-system.so"
+    name="ignition::gazebo::systems::Physics">
+    </plugin>
+    <plugin
+        filename="libignition-gazebo-user-commands-system.so"
+        name="ignition::gazebo::systems::UserCommands">
+    </plugin>
+        <plugin
+      filename="libignition-gazebo-sensors-system.so"
+      name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin
+        filename="libignition-gazebo-scene-broadcaster-system.so"
+        name="ignition::gazebo::systems::SceneBroadcaster">
+    </plugin>
+    <plugin filename="libignition-gazebo-contact-system.so" name="ignition::gazebo::systems::Contact">
+    </plugin>
+    <!-- <plugin name='rgl::RGLServerPluginManager' filename='RGLServerPluginManager'>
+        <do_ignore_entities_in_lidar_link>true</do_ignore_entities_in_lidar_link>
+    </plugin> -->
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>5 -3 8 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.6 1 0.6 1</ambient>
+            <diffuse>0.6 1 0.6 1</diffuse>
+            <specular>0.8 0.8 0.8 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <!-- Base -->
+
+    <include>
+      <uri>
+        ../models/Warehouse
+      </uri>
+      <name>warehouse</name>
+      <pose>0 0 -0.09 0 0 0</pose>
+    </include>
+    <model name="muro_sud">
+      <static>true</static>
+      <pose>0 -25 1.25 0 -0 0</pose>
+      <link name="link">
+        <visual name="visual_muro_sud">
+          <geometry>
+            <box>
+              <size>20 0.2 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.6 1 0.6 1</ambient>
+            <diffuse>0.6 1 0.6 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_muro_sud">
+          <geometry>
+            <box>
+              <size>20 0.2 2.5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode />
+            </friction>
+            <bounce />
+            <contact />
+          </surface>
+        </collision>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <include>
+      <uri>
+        ../models/cart_model_2
+      </uri>
+      <name>cart1</name>
+      <pose>-5.73 15 0.25 0 -0 0</pose>
+    </include>
+
+    <!-- Objects -->
+    <include>
+      <uri>
+        ../models/shelf_big
+      </uri>
+      <name>shelf_big_0</name>
+      <pose>-9.34177 -13.5598 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf
+      </uri>
+      <name>shelf</name>
+      <pose>-4.41528 -0.690987 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf
+      </uri>
+      <name>shelf_0</name>
+      <pose>-4.41528 2.30697 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf
+      </uri>
+      <name>shelf_1</name>
+      <pose>-4.41528 5.30708 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf
+      </uri>
+      <name>shelf_2</name>
+      <pose>-4.41528 8.34352 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf
+      </uri>
+      <name>shelf_3</name>
+      <pose>5.60144 8.34352 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf
+      </uri>
+      <name>shelf_4</name>
+      <pose>5.60144 5.30708 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf
+      </uri>
+      <name>shelf_5</name>
+      <pose>5.60144 -0.690987 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf
+      </uri>
+      <name>shelf_6</name>
+      <pose>5.60144 2.30697 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/pallet_box_mobile
+      </uri>
+      <name>pallet_box_mobile</name>
+      <pose>4.4161 14.6952 0.01 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/pallet_box_mobile
+      </uri>
+      <name>pallet_box_mobile_0</name>
+      <pose>4.45415 13.6212 0.01 0 -0 0</pose>
+    </include>
+    <!-- <include>
+      <uri>
+        ../models/pallet_box_mobile
+      </uri>
+      <name>pallet_box_mobile_1</name>
+      <pose>4.4468 12.229 0.01 0 -0 0</pose>
+    </include> -->
+    <include>
+      <uri>
+        ../models/pallet_box_mobile
+      </uri>
+      <name>pallet_box</name>
+      <pose>-6.11913 13.7079 0.01 0 -0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf_big
+      </uri>
+      <name>shelf_big_1</name>
+      <pose>13.9821 15.319 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf_big
+      </uri>
+      <name>shelf_big_2</name>
+      <pose>6.19777 -12.9647 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf_big
+      </uri>
+      <name>shelf_big_3</name>
+      <pose>0.594376 -12.9647 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf_big
+      </uri>
+      <name>shelf_big_4</name>
+      <pose>-5.36284 -12.9647 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf
+      </uri>
+      <name>shelf_7</name>
+      <pose>13.3818 -21.2416 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf
+      </uri>
+      <name>shelf_8</name>
+      <pose>13.3818 -19.0028 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf
+      </uri>
+      <name>shelf_9</name>
+      <pose>13.3818 -16.4478 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/shelf
+      </uri>
+      <name>shelf_10</name>
+      <pose>13.3818 -14.1028 0 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>
+        ../models/pallet_box_mobile
+      </uri>
+      <name>pallet_box_0</name>
+      <pose>14.0222 -24.335 0.01 0 -0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball</name>
+      <pose>-5.25398 13.6201 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_1</name>
+      <pose>-14.6226 1.83712 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_2</name>
+      <pose>-10.121 -3.61768 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_3</name>
+      <pose>-11.0986 -19.7938 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_5</name>
+      <pose>-7.10791 -8.79244 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_6</name>
+      <pose>-1.14424 -12.1174 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_7</name>
+      <pose>4.4209 -15.8052 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_8</name>
+      <pose>10.8762 -14.441 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_9</name>
+      <pose>12.0928 10.0226 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_10</name>
+      <pose>8.9666 22.8916 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_11</name>
+      <pose>12.8139 -24.0243 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_14</name>
+      <pose>4.58553 -4.34048 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_15</name>
+      <pose>7.48924 -5.12832 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_18</name>
+      <pose>5.49212 14.1112 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_19</name>
+      <pose>5.64496 -24.603 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_20</name>
+      <pose>-4.240202 -24.2278 0.5 0 -0 0</pose>
+    </include>
+    <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_21</name>
+      <pose>3.61363 4.69926 0.5 0 -0 0</pose>
+    </include>
+    <!-- <include>
+      <uri>../models/robocup_3Dsim_ball</uri>
+      <name>soccer_ball_22</name>
+      <pose>-6.0528 4.75344 0.5 0 -0 0</pose>
+    </include> -->
+  </world>
+</sdf>
